@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Data & Models (Reproducible)
+data/processed/
+*.joblib
+*.pickle
+
+# Poster Cache (Reproducible)
+static/posters/
+!static/posters/placeholder.svg
+*.part
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo

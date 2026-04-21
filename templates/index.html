@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReelMatch | Pure Typographic Recommendation System</title>
+  <meta name="description" content="A cinematic, typographic movie recommender built with Flask and scikit-learn.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="aurora aurora--left"></div>
+  <div class="aurora aurora--right"></div>
+
+  <main class="page-shell">
+    <header class="hero">
+      <div class="hero__main">
+        <p class="eyebrow">The Future of Discovery</p>
+        <h1>Cinema, Reimagined.</h1>
+        <p class="hero__lede">
+          A pure hybrid algorithm blending TF-IDF semantics with metadata signals. 
+          Discover similar Bollywood titles through plot, cast, and director relationships.
+        </p>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-total">{{ stats.total_movies }}</span>
+          <span class="stat-label">Catalog</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-years">{{ stats.year_min }}—{{ stats.year_max }}</span>
+          <span class="stat-label">Era</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-rating">{{ stats.avg_rating }}</span>
+          <span class="stat-label">Avg Rating</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="search-container">
+      <div class="search-shell">
+        <div class="search-bar">
+          <input
+            id="movie-search"
+            class="search-input"
+            type="text"
+            placeholder="Search by title... (e.g. 3 Idiots, Jawan)"
+            autocomplete="off"
+          >
+          <button class="btn btn--primary" id="recommend-btn">Recommend</button>
+          <button class="btn btn--ghost" id="random-btn">Random</button>
+        </div>
+        
+        <div class="suggestion-panel" id="suggestion-panel" hidden>
+          <div id="suggestion-list" class="suggestion-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <section class="seed-container">
+        <div id="seed-card">
+          <!-- Dynamically populated by app.js -->
+          <div class="seed-section">
+            <h2 class="seed-title">Explore similar titles.</h2>
+            <p class="seed-overview">Search for a movie or click 'Random' to begin your cinematic journey.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="recommendations-section">
+        <h3>Recommendations</h3>
+        <div class="recommendations-grid" id="recommendations-grid">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </section>
+
+      <section class="featured-section">
+        <p class="eyebrow">Quick Select</p>
+        <div class="chip-list" id="featured-list">
+          {% for movie in featured_movies %}
+            <button
+              class="chip"
+              type="button"
+              data-movie-uid="{{ movie.movie_uid }}"
+              data-title="{{ movie.title | e }}"
+            >
+              {{ movie.title }}
+            </button>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    window.__INITIAL_STATS__ = {{ stats | tojson }};
+    window.__FEATURED_MOVIES__ = {{ featured_movies | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
